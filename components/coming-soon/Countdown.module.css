@@ -1,0 +1,37 @@
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3.5vw, 26px);
+  margin-bottom: 32px;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.num {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 7vw, 3rem);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.6ch;
+}
+
+.lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .countdown {
+    gap: 6px;
+  }
+}

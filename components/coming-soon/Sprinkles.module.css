@@ -1,0 +1,23 @@
+.sprinkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  opacity: 0.55;
+  animation: float 9s ease-in-out infinite;
+}
+
+.d1 { left: 8%;  top: 18%; background: var(--raspberry); animation-delay: 0s; }
+.d2 { left: 16%; top: 70%; background: var(--gold); width: 7px; height: 7px; animation-delay: 1.2s; }
+.d3 { left: 84%; top: 22%; background: var(--pistachio); animation-delay: 0.6s; }
+.d4 { left: 90%; top: 64%; background: var(--raspberry); width: 7px; height: 7px; animation-delay: 2s; }
+.d5 { left: 50%; top: 7%;  background: var(--gold); animation-delay: 1.6s; }
+.d6 { left: 30%; top: 90%; background: var(--pistachio); width: 8px; height: 8px; animation-delay: 0.3s; }
+.d7 { left: 70%; top: 88%; background: var(--gold); width: 6px; height: 6px; animation-delay: 2.4s; }

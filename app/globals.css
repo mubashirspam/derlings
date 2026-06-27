@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+/* ---- Derlings dark palette + Gemini-style accents ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* surfaces */
+  --bg: #08070c;
+  --bg-soft: #0f0d16;
+  --surface: rgba(22, 20, 32, 0.55);
+  --surface-border: rgba(255, 255, 255, 0.08);
+
+  /* text */
+  --text: #f4f1ea;
+  --text-dim: #b6b1c4;
+
+  /* brand accents (brightened for dark) */
+  --navy: #1b2a6b;
+  --gold: #e3b15c;
+  --raspberry: #ff6c8a;
+  --pistachio: #a6c56f;
+
+  /* Gemini flowing-gradient hues */
+  --g-blue: #5b8cff;
+  --g-purple: #9b6bff;
+  --g-pink: #ff5fa2;
+  --g-cyan: #3fd0c9;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--g-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- shared keyframes (referenced from CSS modules) ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(20deg);
+  }
+}
+
+/* slow drift of the dotted pattern overlay */
+@keyframes patternDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 44px 88px;
+  }
+}
+
+/* animated gradient text (Gemini-style wordmark shimmer) */
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
 }

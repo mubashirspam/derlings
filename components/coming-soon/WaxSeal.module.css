@@ -1,0 +1,39 @@
+.seal {
+  width: clamp(74px, 14vw, 92px);
+  height: clamp(74px, 14vw, 92px);
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 6px 12px rgba(27, 42, 107, 0.28));
+  animation: rise 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.fill {
+  fill: var(--navy);
+}
+
+.inner {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.text {
+  fill: var(--gold);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.monogram {
+  fill: var(--gold);
+  font-family: var(--font-script), cursive;
+  font-size: 34px;
+}

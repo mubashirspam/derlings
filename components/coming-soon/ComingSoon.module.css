@@ -1,0 +1,180 @@
+.stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 64px);
+  overflow: hidden;
+  background: radial-gradient(
+    130% 100% at 50% -10%,
+    #15111f 0%,
+    var(--bg-soft) 45%,
+    var(--bg) 100%
+  );
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ---- decorative dotted pattern, slowly drifting, faded behind the card ---- */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.07) 1.4px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    130% 85% at 50% 45%,
+    transparent 30%,
+    #000 80%
+  );
+  mask-image: radial-gradient(130% 85% at 50% 45%, transparent 30%, #000 80%);
+  animation: patternDrift 24s linear infinite;
+}
+
+/* ---- the package label card (glassmorphism) ---- */
+.label {
+  position: relative;
+  z-index: 3;
+  width: min(680px, 100%);
+  padding: clamp(34px, 6vw, 64px) clamp(22px, 5vw, 60px) clamp(30px, 5vw, 52px);
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 27, 44, 0.62),
+    rgba(15, 13, 24, 0.62)
+  );
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.02),
+    0 40px 90px -40px rgba(0, 0, 0, 0.85);
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---- gold corner flourishes ---- */
+.corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--gold);
+  opacity: 0.8;
+}
+.tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; }
+.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-radius: 0 14px 0 0; }
+.bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-radius: 0 0 0 14px; }
+.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 12vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  /* Gemini-style animated gradient text */
+  background: linear-gradient(
+    100deg,
+    var(--g-blue),
+    var(--g-purple) 30%,
+    var(--g-pink) 55%,
+    var(--gold) 80%,
+    var(--g-blue)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+.swash {
+  display: block;
+  width: clamp(160px, 40%, 240px);
+  height: 18px;
+  margin: -2px auto 0;
+}
+.swash path {
+  fill: var(--gold);
+}
+
+.kicker {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--raspberry);
+  font-weight: 700;
+}
+
+.headline {
+  margin: 30px 0 14px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+  line-height: 1.12;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  margin: 0 auto 30px;
+  max-width: 46ch;
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+/* ---- contact ---- */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+.contact a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.contact a:hover {
+  color: var(--g-pink);
+  border-color: var(--g-pink);
+}
+.sep {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .sep {
+    display: none;
+  }
+  .contact {
+    gap: 8px;
+    flex-direction: column;
+  }
+}
